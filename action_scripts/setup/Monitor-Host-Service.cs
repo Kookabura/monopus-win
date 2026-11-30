@@ -54,6 +54,7 @@ internal sealed class MonitorHostService : ServiceBase
                 child.StartInfo.UseShellExecute = false;
                 child.StartInfo.CreateNoWindow = true;
                 child.StartInfo.RedirectStandardError = true;
+                child.StartInfo.StandardErrorEncoding = new System.Text.UTF8Encoding(false);
                 child.ErrorDataReceived += delegate(object sender, DataReceivedEventArgs data)
                 {
                     if (data.Data != null)

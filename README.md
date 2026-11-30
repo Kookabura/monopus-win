@@ -16,3 +16,7 @@ Check the result with `Get-Service MonOpusMonitorHost`. When updating a configur
 If the service is running but checks do not report, inspect the `API HTTP ... success ... checks` line in `install.log` and the `API check/status ...` line in `monitor-host-service.log`. These lines show response metadata without the API key.
 
 The configured client should then report its checks to monOpus.io.
+
+If the service log reports `ExecutionPolicyOverride` from `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`, the installed `Monitor-Host.ps1` is outdated. Update it from this repository and restart `MonOpusMonitorHost`. The service already passes `-ExecutionPolicy Bypass` for its PowerShell process; the monitor must not change persistent execution policy.
+
+PowerShell errors are transferred to the service log as UTF-8. When updating this logging behavior, update both `Monitor-Host.ps1` and `action_scripts\setup\Monitor-Host-Service.cs`, then rerun the installer to rebuild the service executable.

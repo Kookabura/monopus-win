@@ -1,3 +1,6 @@
+# Match the UTF-8 stderr reader in Monitor-Host-Service.cs.
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding
+
 function Monitor-Host {
     <#
     .Synopsis
